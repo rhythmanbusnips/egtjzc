@@ -1,0 +1,55 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+CyberLeek crypto evidence collection  2026-08-28T15:00:33Z
+source: public Solana JSON-RPC; all data re-pullable
+
+TOKEN ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg -> supply 729953247.77847762 decimals 9
+TOKEN 2hRg6EhT2Z21xKPDnzniENFbQzLazoSjwt6K26bKpump -> supply 1000000000 decimals 6
+
+WALLET dump_7sg  7sgG1Dsk84fgia5ewkhd8RfFymk64ETBVxs72Pzc2zDW  balance=0.003007639 SOL  sigs=179
+WALLET dump_EfV  EfVhmasWL89KnqkNdHJ2TK3YC31aWMwU1vWR4Yb3SreE  balance=7.484603519 SOL  sigs=469
+WALLET relay_5kSRXuv  5kSRXuvcdkmuDUdUbJnCakwxZithtY1SnEs6S5SpVKeA  balance=0.0044744 SOL  sigs=16
+WALLET paymaster_2p8o  2p8oSST3XGoAs7YCgn3LkRPenVcq3vZNkepcLiTEK1D5  balance=1.904439497 SOL  sigs=241
+WALLET deployer_HhFa  HhFaWEVRSktrUo3TnUdVrDmE6LHbkEi5rwNyR85P2GSB  balance=0.000978626 SOL  sigs=23
+WALLET feeder_Hc8y  Hc8yCCo4zKgeWtcud1MWfnUjtQUhzRV4WZV999sBACY9  balance=7.504442447 SOL  sigs=595
+WALLET funder_7dU2nE  7dU2nE7TEh9Fw2GmNFg7BXzhqGQGMWzqvwYcnT9jA5jJ  balance=0.043283898 SOL  sigs=5
+
+BRIDGE 9SLPTL41 (Unit / 'Hyperunit' Hot Wallet): balance=349081.548277239 SOL  sigs(last1000)=1000  [SHARED bridge infra, not the operator]
+
+=== COMPLETE RE-PULL + CORRECTED RECONCILIATION (2026-08-29) ===
+Full transaction histories re-collected for every operator wallet, correcting an
+earlier subset that undercounted the feeder wallet Hc8y.
+Cash-out reconciliation, verified to the lamport across 6 paired transfers:
+  7sg     1,849.73 SOL (3 transfers)
+  Hc8y    1,854.86 SOL (2 transfers)
+  7dU2nE    481.39 SOL (1 transfer)
+  = 4,185.98 SOL into relay 5kSRXuv; relay forwarded 4,185.98 SOL to Unit bridge 9SLPTL41.
+Canonical raw getTransaction proof: raw/reconcile_*.json (12 files).
+Signature list: reconciliation_signatures.txt.
+complete_history/ holds full parsed history (Helius Enhanced API) for every wallet,
+including 16 top-trader "bundle" wallets examined and EXCLUDED: none routed SOL to the
+operator cluster; several are market-maker/bot wallets holding large balances.
+
+=== CORRECTION (2026-08-29): funding spine verified; bridge trail retired ===
+funding_spine/ : the funding wallet (3YLN), buffer (Ec2q), token creator (Hok9),
+270M-burn wallet (Cbfb), ArNS name (52yK), Arweave key (667G), KuCoin wallet (BmFd),
+and 14 raw transactions tracing the funding back to a KuCoin deposit (vc_tx_*.json).
+This reproduces, from our own pull, the funding->KuCoin trace first published by
+GTAForums user Vice Cit. The 270M dev tokens were verified BURNED (Cbfb, type=BURN).
+The earlier bridge-consolidation transactions were moved to examined_not_attributed/
+and the ~4,186 SOL figure retired.
+
+=== CROSS-CHECK (2026-08-30): independent verification of Bitquery's analysis ===
+operation/crosscheck/ : our own Helius Enhanced API pulls used to check the two
+Bitquery writeups (bitquery.io/investigations/cyberleek-*). Acquired 2026-08-30T02:39:32Z.
+  sniper_*.json      four top wallets that bought $CYBERLEEK in a ~6-min window
+                     on 2026-08-18 (kai5, 71CB, J6oZ, HmBP); entry block times
+                     match Bitquery. CONFIRMS the launch was front-run.
+  poison_*.json      EjsB (hop D) and feeder 2Kxn: look-alike decoy wallets dusted
+                     the real hops at the real transfer times. CONFIRMS address
+                     poisoning on the trail (actor unproven, likely a bot).
+  hok9_outflows.json Hok9 deployer outflows: does NOT pay MDBLo or FYzoZ.
+  mdblo_funders.json MDBLo funded by an unrelated wallet (HSdveMYb), not our funnel.
+  fyzoz_funders.json FYzoZ ("Rockstar Gays") funded by F7p3, the COPYCAT's shared
+                     Relay solver (see copycat/funding/). REFUTES "serial launcher":
+                     the other same-named tokens are copycats on shared infra, not
+                     the operator's relaunches.
